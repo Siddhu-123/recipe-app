@@ -1,25 +1,39 @@
-# Amma's Table — The Living Telugu Recipe Catalog
+<a id="readme-top"></a>
 
-> A static, searchable gallery of 24 Telugu family recipe posters with an interactive step-by-step cook mode, for browsing recipes in Telugu or English.
+<div align="center">
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-22272E?logo=githubpages&logoColor=white) ![MIT](https://img.shields.io/badge/license-MIT-brightgreen) ![Status](https://img.shields.io/badge/status-active-brightgreen)
+<h1>Amma's Table — The Living Telugu Recipe Catalog</h1>
 
-[Live gallery](https://siddhu-123.github.io/recipe-app/)
+<p><b>A static, searchable gallery of 24 Telugu family recipe posters with an interactive step-by-step cook mode.</b><br/>
+Browse recipes in Telugu or English. No build step, no framework and no backend.</p>
 
-![Amma's Table gallery](docs/screenshots/gallery.png)
+<p>
+  <a href="https://siddhu-123.github.io/recipe-app/"><b>Live gallery</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a>
+</p>
 
-Mobile layout:
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&amp;logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&amp;logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&amp;logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/GitHub_Pages-22272E?logo=githubpages&amp;logoColor=white" alt="GitHub Pages" />
+  <img src="https://img.shields.io/badge/status-active-brightgreen" alt="Status: active" />
+  <img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="License: MIT" />
+</p>
 
-![Mobile view](docs/screenshots/mobile.png)
+</div>
 
-## At a glance
+<p align="center"><img src="docs/screenshots/gallery.png" alt="Amma's Table recipe poster gallery" width="900" /></p>
 
-| | |
-|---|---|
-| **What** | Static gallery of 24 Telugu recipe posters with search, bookmarks and cook mode |
-| **Stack** | HTML5, CSS, vanilla JavaScript, Web Audio; no build step |
-| **Status** | Active — published on GitHub Pages |
-| **Run it** | `python3 -m http.server 4173`, then open http://localhost:4173 |
+## Highlights
+
+- **No build step.** Plain HTML, CSS and JavaScript ES modules served as static files; the catalogue is a precompiled `assets/data/recipes.json`.
+- **Multilingual discovery.** Typo-tolerant search uses Levenshtein distance over Telugu script, Romanized Telugu and English synonyms, plus natural-language craving queries such as "something sour with rice".
+- **Cook mode built for the kitchen.** Full-screen steps, ingredient checklist, 1×/2×/4× servings scaler and a simmer timer with a synthesized bell.
+- **Persistent presentation state.** Three lighting themes, starred recipes and the sound toggle live in `localStorage`; particles and sound respect reduced-motion settings and start muted.
+- **Fast images.** WebP thumbnails and display images for the gallery, with original 1536×1024 PNG posters kept for download.
 
 ## Features
 
@@ -32,6 +46,29 @@ Mobile layout:
 - "Spice Dabba" picker that suggests a dish at random.
 - WebP thumbnails and display images for the gallery; original 1536×1024 PNG posters kept for download.
 - Ambient canvas particles, 3D card tilt and browser-synthesized sound effects, muted by default.
+
+<table>
+  <tr>
+    <td colspan="2" align="center"><b>Mobile layout</b><br/><img src="docs/screenshots/mobile.png" alt="Mobile view of Amma's Table" width="420" /></td>
+  </tr>
+</table>
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["recipes.json catalogue"] --> B["app.js state and rendering"]
+  B --> C["Category ribbon and gallery"]
+  B --> D["search.js fuzzy and craving engine"]
+  D --> C
+  C --> E["URL hash deep link"]
+  C --> F["cook-mode.js overlay"]
+  F --> G["Checklist, scaler and simmer timer"]
+  H["localStorage themes and bookmarks"] --> B
+  B --> I["magical-fx.js particles and Web Audio"]
+```
+
+`app.js` loads `recipes.json`, renders the category ribbon and catalogue, and keeps the active recipe in the URL hash. `search.js` builds a search haystack per recipe and scores queries with synonyms, fuzzy matching and craving terms. `cook-mode.js` drives the full-screen overlay, checklist, servings scaling and timer. `magical-fx.js` draws the ambient particles and synthesizes sound effects with the Web Audio API; `components.css` handles the card tilt and themed styling.
 
 ## Progress
 
@@ -55,7 +92,8 @@ Prerequisites: a browser and any static file server. No install or build step is
 3. Select a poster from the gallery, or open a direct link such as http://localhost:4173/#vankaya-kura.
 4. Publish by pushing to `main`; the Pages workflow uploads the repository root, so Pages must be set to Source: GitHub Actions.
 
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```text
 recipe-app/
@@ -73,12 +111,7 @@ recipe-app/
 └── .github/workflows/         # GitHub Pages deployment workflow
 ```
 
-## How it works
-
-- `app.js` loads `recipes.json`, renders the category ribbon and catalogue, and keeps the active recipe in the URL hash.
-- `search.js` builds a search haystack per recipe and scores queries with synonyms, fuzzy matching and craving terms.
-- `cook-mode.js` drives the full-screen overlay, checklist, servings scaling and timer.
-- `magical-fx.js` draws the ambient particles and synthesizes sound effects with the Web Audio API; `components.css` handles the card tilt and themed styling.
+</details>
 
 ## Configuration
 
@@ -88,11 +121,15 @@ recipe-app/
 
 ## Tech stack
 
-- Plain HTML5 and CSS (three stylesheets), with no framework or bundler.
-- Vanilla JavaScript ES modules for the app, search, cook mode and visual effects.
-- Web Audio API for procedurally generated sounds; canvas for ambient particles.
-- Static hosting through GitHub Pages; Google Fonts for display and Telugu text.
+| Layer | Technology |
+|---|---|
+| Markup and styles | Plain HTML5 and CSS (three stylesheets), no framework or bundler |
+| Logic | Vanilla JavaScript ES modules for the app, search, cook mode and visual effects |
+| Effects | Web Audio API for procedurally generated sounds; canvas for ambient particles |
+| Hosting | Static hosting through GitHub Pages; Google Fonts for display and Telugu text |
 
 ## License
 
 Site code is released under the [MIT License](LICENSE). The recipes, recordings and poster artwork belong to the author's family and are shared for viewing only; they are not covered by the MIT licence, so ask before reusing them.
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
