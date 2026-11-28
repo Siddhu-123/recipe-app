@@ -1,101 +1,98 @@
-# Granny’s Table — The Living Telugu Recipe Storybook 🍲✨
+# Amma's Table — The Living Telugu Recipe Catalog
 
-An enchanted, Disney/Pixar-caliber interactive gallery of 24 beloved Telugu family recipe posters, featuring **10x faster performance**, an **intelligent culinary search engine**, **living 3D card tilt**, and **Amma’s interactive counter cook mode**.
+> A static, searchable gallery of 24 Telugu family recipe posters with an interactive step-by-step cook mode, for browsing recipes in Telugu or English.
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-22272E?logo=githubpages&logoColor=white) ![MIT](https://img.shields.io/badge/license-MIT-brightgreen) ![Status](https://img.shields.io/badge/status-active-brightgreen)
 
-[**Live gallery**](https://siddhu-123.github.io/recipe-app/) · [Features](#-what-makes-ammas-table-magical) · [Run locally](#-running-locally)
+[Live gallery](https://siddhu-123.github.io/recipe-app/)
 
 ![Amma's Table gallery](docs/screenshots/gallery.png)
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="Mobile view" width="260"></p>
+Mobile layout:
 
-> **About the recipes.** The recipes come from my grandmother's spoken Telugu recordings, transcribed and turned into posters. Each poster marks material that is a web-based supplement rather than from the source recording. The set has not been fully audited against the transcripts yet: two posters (`tomato-dal`, `tomato-mixed-vegetable-curry`) show a "Why you'll love" panel that describes plantain dishes, and some quantities, timings and nutrition figures are estimates that the recordings do not state.
+![Mobile view](docs/screenshots/mobile.png)
 
----
+## At a glance
 
-## 🌟 What Makes Amma's Table Magical
+| | |
+|---|---|
+| **What** | Static gallery of 24 Telugu recipe posters with search, bookmarks and cook mode |
+| **Stack** | HTML5, CSS, vanilla JavaScript, Web Audio; no build step |
+| **Status** | Active — published on GitHub Pages |
+| **Run it** | `python3 -m http.server 4173`, then open http://localhost:4173 |
 
-- **Disney Storybook Aesthetics**:
-  - Warm **Golden Hour Courtyard** amber lighting, **Midnight Kitchen Magic**, and **Festival of Lights** dynamic themes.
-  - Floating 60fps golden spice dust ambient canvas particles (turmeric, cumin, and warm aroma embers).
-  - Living 3D recipe cards with perspective parallax tilt and dynamic holographic foil shimmer.
-  - Fairytale heirloom grimoire modal with leather corners, illuminated drop-caps, and gold-gilded edges.
+## Features
 
-- **10x Performance Engineering (>96% Bandwidth Reduction)**:
-  - Raw 70MB PNG gallery converted into dual high-efficiency WebP formats (~40KB responsive thumbnails + ~180KB crisp display images).
-  - Pristine original 1536×1024 PNGs preserved for lossless poster download.
-  - Pre-compiled structured recipe database (`assets/data/recipes.json`) eliminating client-side text parsing.
+- 24 recipe entries loaded from a precompiled `assets/data/recipes.json`, with Telugu titles and English names.
+- Typo-tolerant search using Levenshtein distance, with Telugu script, Romanized Telugu and English synonyms.
+- Natural-language craving queries (for example "something sour with rice"), plus category, flavour and dietary filters.
+- Full-screen cook mode with step navigation, ingredient checklist, 1x/2x/4x servings scaler and a simmer timer with a synthesized bell.
+- Three lighting themes (Golden Hour, Midnight Kitchen, Festival of Lights) and starred recipes, both stored in `localStorage`.
+- Recipe deep links through the URL hash, such as `#vankaya-kura`.
+- "Spice Dabba" picker that suggests a dish at random.
+- WebP thumbnails and display images for the gallery; original 1536×1024 PNG posters kept for download.
+- Ambient canvas particles, 3D card tilt and browser-synthesized sound effects, muted by default.
 
-- **The Magic Spice Dabba (Kitchen Oracle)**:
-  - Can’t decide what to eat? Spin the enchanted spice box to receive Amma’s daily dish recommendation and culinary blessing.
-  - Instant craving spells (*“Crispy for Rainy Day”*, *“Creamy Warm Hug”*, *“Zero-Oil Magic”*).
+## Progress
 
-- **Intelligent Typo-Tolerant Culinary Search Engine**:
-  - **Fuzzy Matching**: Resilient to typos (e.g., `bringal`, `patato`, `tamrind`, `currey`).
-  - **Multilingual Telugu & English Search**: Understands native Telugu script (`వంకాయ`, `టమాటా`, `పప్పు`), Romanized Telugu phonetics (`vankaya`, `aratikaya`, `chamadumpa`, `pulusu`, `vepudu`), and English names.
-  - **Semantic Craving Comprehension**: Understands natural language requests like *“something sour with rice”*, *“potato without much oil”*, or *“smoky roasted chutney”*.
+| Area / Feature | Status | Notes |
+|---|---|---|
+| 24-poster catalogue and recipe data | ✅ Done | `assets/data/recipes.json` holds one entry per poster |
+| Search, filters and category ribbon | ✅ Done | Fuzzy matching and multilingual synonyms in `assets/js/search.js` |
+| Cook mode, checklist and simmer timer | ✅ Done | `assets/js/cook-mode.js`, with keyboard navigation |
+| Themes, bookmarks, particles and audio | ✅ Done | Preferences persist in `localStorage`; effects honor reduced motion |
+| GitHub Pages deployment | ✅ Done | Push to `main` runs `.github/workflows/pages.yml` |
+| Audit recipe text against the source recordings | 🚧 In progress | Existing README says the set has not been fully audited |
+| Fix the two mismatched "Why you'll love" panels | ⏳ Planned | `tomato-dal` and `tomato-mixed-vegetable-curry` describe plantain dishes |
+| Verify estimated quantities, timings and nutrition figures | ⏳ Planned | Some values are not stated in the recordings |
 
-- **Amma's Counter Cook Mode & Kitchen Assistant**:
-  - Full-screen high-contrast cooking walkthrough with step-by-step counter display.
-  - Interactive Pantry Checklist with strike-through progress.
-  - Potion / Servings Scaler (1x, 2x, 4x portion scaling).
-  - Integrated Kitchen Simmer Timer with Web Audio harmonic bell chime.
+## Quick start
 
-- **Procedural Web Audio Soundscape**:
-  - Gentle fairy chimes, parchment page turns, star bookmark audio, and simmer bell synthesized directly in the browser with zero external audio downloads.
-  - Muted by default with an accessible, polite audio toggle.
+Prerequisites: a browser and any static file server. No install or build step is needed; the page fetches JSON with `fetch`, so serve the folder over HTTP rather than opening the file directly.
 
----
+1. From the repository root, run `python3 -m http.server 4173` (or `npx serve .`).
+2. Open http://localhost:4173 in a browser.
+3. Select a poster from the gallery, or open a direct link such as http://localhost:4173/#vankaya-kura.
+4. Publish by pushing to `main`; the Pages workflow uploads the repository root, so Pages must be set to Source: GitHub Actions.
 
-## 📁 Repository Structure
+## Project structure
 
-```
-├── index.html                                  # Semantic, accessible HTML5 storybook entry
-├── README.md                                   # Project documentation
-├── .github/
-│   └── workflows/
-│       └── pages.yml                           # GitHub Pages auto-deployment workflow
-└── assets/
-    ├── css/
-    │   ├── styles.css                          # Design tokens, reset, typography
-    │   ├── magical-theme.css                   # Disney lighting themes, golden foil, animations
-    │   └── components.css                      # Spice Dabba, 3D cards, Grimoire modal, Cook Mode
-    ├── js/
-    │   ├── app.js                              # Master application coordinator & state
-    │   ├── search.js                           # Intelligent fuzzy & multilingual search engine
-    │   ├── magical-fx.js                       # 60fps canvas particles, 3D tilt, Web Audio SFX
-    │   └── cook-mode.js                        # Step-by-step cooking guide & kitchen timer
-    ├── data/
-    │   ├── recipes.json                        # Pre-compiled, enriched recipe catalog
-    │   └── archive/
-    │       └── complete_one_pass_poster_prompts.txt # Preserved raw prompt source archive
-    └── images/
-        ├── posters/                            # Original lossless 1536×1024 PNG files (for download)
-        └── webp/                               # High-speed display & thumbnail WebPs
+```text
+recipe-app/
+├── index.html                 # Accessible page shell and UI markup
+├── assets/
+│   ├── css/                   # Design tokens, themes and components
+│   ├── js/                    # App state, search, effects and cook mode
+│   ├── data/
+│   │   ├── recipes.json       # Precompiled recipe catalogue
+│   │   └── archive/           # Preserved raw poster prompt source
+│   └── images/
+│       ├── posters/           # Original PNG posters for download
+│       └── webp/              # Display and thumbnail WebP images
+├── docs/screenshots/          # Gallery and mobile screenshots
+└── .github/workflows/         # GitHub Pages deployment workflow
 ```
 
----
+## How it works
 
-## 🚀 Running Locally
+- `app.js` loads `recipes.json`, renders the category ribbon and catalogue, and keeps the active recipe in the URL hash.
+- `search.js` builds a search haystack per recipe and scores queries with synonyms, fuzzy matching and craving terms.
+- `cook-mode.js` drives the full-screen overlay, checklist, servings scaling and timer.
+- `magical-fx.js` draws the ambient particles and synthesizes sound effects with the Web Audio API; `components.css` handles the card tilt and themed styling.
 
-From this folder, start any local static server:
+## Configuration
 
-```sh
-# Using Python
-python3 -m http.server 4173
+- Themes, starred recipes and the sound toggle are stored in `localStorage` under `amma_theme`, `amma_bookmarks` and `amma_magic_sound`.
+- The recipes come from spoken Telugu recordings, transcribed and turned into posters. Each poster marks web-based supplements that are not in the source recording.
+- The recipe set has not been fully audited against the transcripts: two posters (`tomato-dal`, `tomato-mixed-vegetable-curry`) show a "Why you'll love" panel describing plantain dishes, and some quantities, timings and nutrition figures are estimates absent from the recordings.
 
-# Or using Node
-npx serve .
-```
+## Tech stack
 
-Then open <http://localhost:4173> in your browser.
+- Plain HTML5 and CSS (three stylesheets), with no framework or bundler.
+- Vanilla JavaScript ES modules for the app, search, cook mode and visual effects.
+- Web Audio API for procedurally generated sounds; canvas for ambient particles.
+- Static hosting through GitHub Pages; Google Fonts for display and Telugu text.
 
----
+## License
 
-## 🌐 Publish on GitHub Pages
-
-The workflow in `.github/workflows/pages.yml` deploys the site on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**. The gallery then lives at <https://siddhu-123.github.io/recipe-app/> and each recipe can be opened directly, for example <https://siddhu-123.github.io/recipe-app/#vankaya-kura>.
-
-## 📜 License
-
-The site code is released under the [MIT License](LICENSE). The recipes, recordings and poster artwork are my family's and are shared here for viewing; they are not covered by the MIT licence, so please ask before reusing them.
+Site code is released under the [MIT License](LICENSE). The recipes, recordings and poster artwork belong to the author's family and are shared for viewing only; they are not covered by the MIT licence, so ask before reusing them.
